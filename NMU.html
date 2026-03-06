@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday My Love 💕</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+  margin:0;
+  padding:0;
+  background-color: azure;
+  font-family:Arial, sans-serif;
+  text-align:center;
+  color:lightskyblue;
+ 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.container{
+  margin-top:60px;
+}
+
+input{
+  padding:10px;
+  font-size:16px;
+  border-radius:6px;
+  border:none;
+}
+
+button{
+  padding:10px 18px;
+  font-size:16px;
+  border-radius:6px;
+  border:none;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+  position:relative;
+}
+
+#countdown{
+  font-size:70px;
+  margin-top:40px;
+  display:none;
+}
+
+#gift{
+  font-size:120px;
+  margin-top:40px;
+  display:none;
+  cursor:pointer;
+  transition: transform 0.7s;
+}
+
+#gift.open{
+  transform: rotateY(360deg) scale(1.5);
+}
+
+#message{
+  font-size:28px;
+  margin-top:20px;
+  max-width:80%;
+  margin:auto;
+}
+
+.cake{
+  font-size:110px;
+  margin-top:10px;
+  display:none;
+  cursor:pointer;
+}
+
+.photo-frame{
+  display:none;
+  margin-top:15px;
+}
+
+.photo-frame img{
+  width:200px;
+  height:200px;
+  border-radius:50%;
+  border:6px solid white;
+  box-shadow:0 0 20px pink,0 0 40px red;
+  animation:heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+  100%{transform:scale(1);}
+}
+
+/* hearts */
+.heart{
+  position:absolute;
+  font-size:22px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-900px);opacity:0;}
+}
+
+/* confetti */
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  animation:fall 3s linear infinite;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-50px) rotate(0);}
+  100%{transform:translateY(900px) rotate(360deg);}
+}
+
+/* sparkles */
+.sparkle{
+  position:absolute;
+  font-size:18px;
+  animation:spark 2s linear infinite;
+}
+
+@keyframes spark{
+  0%{opacity:0;}
+  50%{opacity:1;}
+  100%{opacity:0;}
+}
+
+/* fireworks */
+.firework{
+  position:absolute;
+  font-size:30px;
+  animation:boom 1.5s linear infinite;
+}
+
+@keyframes boom{
+  0%{transform:scale(0);}
+  100%{transform:scale(3);opacity:0;}
+}
+
+/* balloons */
+.balloon{
+  position:absolute;
+  font-size:35px;
+  animation:rise 10s linear infinite;
+}
+
+@keyframes rise{
+  0%{transform:translateY(900px);}
+  100%{transform:translateY(-200px);}
+}
+
+/* love letter on left */
+#loveLetter{
+  display:none;
+  position:fixed;
+  left:30px;
+  top:50%;
+  transform:translateY(-50%);
+  width:250px;
+  background:white;
+  color:black;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 0 20px rgba(0,0,0,0.3);
+  font-size:18px;
+  text-align:left;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Budi Tumro Naam Dalo 🎉</h2>
+
+<input type="text" id="nameInput" placeholder="Enter Name">
+<br><br>
+<button id="startBtn">Bebo Click Yeta</button>
+
+<div id="countdown"></div>
+
+<div id="gift">🎁</div>
+
+<div id="message"></div>
+
+<div class="cake" id="cake">🎂</div>
+
+<div class="photo-frame" id="photoFrame">
+  <img src="IMG_0729.JPG">
+</div>
+</div>
+
+<div id="loveLetter">
+<h3>💌 Love Letter</h3>
+<p>
+Dear <span id="letterName"></span>,<br><br>
+Happy Birthday budi❤️
+May your life be filled with happiness, love, and smiles 😊<br>
+Stay always happy!
+</p>
+</div>
+
+<audio id="music" loop>
+<source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let personName="";
+let moveCount=0;
+const button=document.getElementById("startBtn");
+
+button.addEventListener("mouseover",function(){
+  if(moveCount<2){
+    let x=Math.random()*300-150;
+    let y=Math.random()*200-100;
+    button.style.transform=`translate(${x}px,${y}px)`;
+    moveCount++;
+  }
+});
+
+button.onclick=function(){
+  personName=document.getElementById("nameInput").value.trim();
+  if(personName===""){
+    alert("Enter a name first!");
+    return;
+  }
+  button.style.display="none";
+  startCountdown();
+}
+
+function startCountdown(){
+  let count=3;
+  let cd=document.getElementById("countdown");
+  cd.style.display="block";
+  let timer=setInterval(function(){
+    cd.innerHTML=count;
+    count--;
+    if(count<0){
+      clearInterval(timer);
+      cd.style.display="none";
+      document.getElementById("gift").style.display="block";
+    }
+  },1000);
+}
+
+document.getElementById("gift").onclick=function(){
+  this.classList.add("open");
+  document.getElementById("music").play();
+  document.getElementById("cake").style.display="block";
+  document.getElementById("photoFrame").style.display="block";
+  document.getElementById("loveLetter").style.display="block";
+  document.getElementById("letterName").innerText = personName;
+  typeMessage("🎉 Happy Birthday "+personName+" 🎂 Mero Budi 💕 Wish you long life and happiness ❤️");
+  hearts(); confetti(); sparkles(); fireworks(); balloons();
+}
+
+document.getElementById("cake").onclick=function(){
+  this.innerHTML="🍰";
+}
+
+function typeMessage(text){
+  let i=0;
+  let msg=document.getElementById("message");
+  msg.innerHTML="";
+  let typing=setInterval(function(){
+    msg.innerHTML+=text.charAt(i);
+    i++;
+    if(i>=text.length){
+      clearInterval(typing);
+    }
+  },70);
+}
+
+function hearts(){setInterval(function(){
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*window.innerWidth+"px";
+  heart.style.top="700px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},300);}
+
+function confetti(){setInterval(function(){
+  let c=document.createElement("div");
+  c.className="confetti";
+  let colors=["red","blue","yellow","green","pink","purple"];
+  c.style.background=colors[Math.floor(Math.random()*colors.length)];
+  c.style.left=Math.random()*window.innerWidth+"px";
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),3000);
+},120);}
+
+function sparkles(){setInterval(function(){
+  let s=document.createElement("div");
+  s.className="sparkle";
+  s.innerHTML="✨";
+  s.style.left=Math.random()*window.innerWidth+"px";
+  s.style.top=Math.random()*window.innerHeight+"px";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),2000);
+},200);}
+
+function fireworks(){setInterval(function(){
+  let f=document.createElement("div");
+  f.className="firework";
+  f.innerHTML="🎆";
+  f.style.left=Math.random()*window.innerWidth+"px";
+  f.style.top=Math.random()*window.innerHeight/2+"px";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),1500);
+},800);}
+
+function balloons(){setInterval(function(){
+  let b=document.createElement("div");
+  b.className="balloon";
+  b.innerHTML="🎈";
+  b.style.left=Math.random()*window.innerWidth+"px";
+  document.body.appendChild(b);
+  setTimeout(()=>b.remove(),10000);
+},900);}
+</script>
+
+</body>
+</html>
